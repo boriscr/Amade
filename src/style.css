@@ -1,0 +1,147 @@
+:root {
+  /* iOS Color Palette */
+  --ios-blue: #007AFF;
+  --ios-red: #FF3B30;
+  --ios-green: #34C759;
+  --ios-gray: #8E8E93;
+  --ios-light-gray: #E5E5EA;
+  --ios-bg: #FFFFFF;
+  --ios-secondary-bg: #F2F2F7;
+  --ios-text: #000000;
+  --ios-secondary-text: #3C3C43;
+
+  --ios-bg: #FFFFFF;
+  --ios-secondary-bg: #F2F2F7;
+  --ios-text: #000000;
+  --ios-secondary-text: #3C3C43;
+
+  /* Dark Constants (used for overrides) */
+  --ios-dark-bg: #000000;
+  --ios-dark-secondary-bg: #1C1C1E;
+  --ios-dark-text: #FFFFFF;
+  --ios-dark-secondary-text: #EBEBF5;
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Layout */
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --tab-bar-height: calc(60px + var(--safe-area-bottom));
+  --mini-player-height: 64px;
+}
+
+/* Explicit Dark Theme */
+.dark-theme {
+  --ios-bg: var(--ios-dark-bg);
+  --ios-secondary-bg: var(--ios-dark-secondary-bg);
+  --ios-text: var(--ios-dark-text);
+  --ios-secondary-text: var(--ios-dark-secondary-text);
+}
+
+/* Explicit Light Theme */
+.light-theme {
+  --ios-bg: #FFFFFF;
+  --ios-secondary-bg: #F2F2F7;
+  --ios-text: #000000;
+  --ios-secondary-text: #3C3C43;
+}
+
+/* System Preference Fallback (if no explicit class) */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light-theme):not(.dark-theme) {
+    --ios-bg: var(--ios-dark-bg);
+    --ios-secondary-bg: var(--ios-dark-secondary-bg);
+    --ios-text: var(--ios-dark-text);
+    --ios-secondary-text: var(--ios-dark-secondary-text);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background-color: var(--ios-bg);
+  color: var(--ios-text);
+  overflow: hidden;
+  user-select: none;
+}
+
+#app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.ios-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ios-card {
+  background: var(--ios-secondary-bg);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+/* Modern Animated Placeholder */
+.generic-cover-gradient {
+  width: 100%;
+  height: 100%;
+  background-color: #333;
+  /* Fallback for older devices/engines */
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF !important;
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Transitions */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-up-enter-active,
+.slide-up-leave-active {
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.slide-up-enter-from,
+.slide-up-leave-to {
+  transform: translateY(100%);
+}

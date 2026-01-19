@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Amade</string>
+    <string name="title_activity_main">Amade</string>
+    <string name="package_name">com.kredensir.amade</string>
+    <string name="custom_url_scheme">com.kredensir.amade</string>
+</resources>
