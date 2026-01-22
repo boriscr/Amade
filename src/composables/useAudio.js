@@ -1,6 +1,7 @@
 import { ref, watch } from 'vue'
 import { usePlayerStore } from '../stores/player'
 import { Capacitor } from '@capacitor/core'
+import { CapacitorMusicControls } from 'capacitor-music-controls-plugin-v3'
 
 const audio = new Audio()
 let isInitialized = false
@@ -61,6 +62,7 @@ export function useAudio() {
             } else if (!playing && !audio.paused) {
                 audio.pause()
             }
+            updateForegroundService()
         })
 
         watch(() => playerStore.currentTrack, (newTrack) => {
@@ -102,7 +104,26 @@ export function useAudio() {
             }
         } finally {
             isTransitioning = false
+            updateForegroundService()
         }
+    }
+
+    const updateForegroundService = () => {
+        if (!Capacitor.isNativePlatform() || !playerStore.currentTrack) return
+
+        // Minimalist config: No buttons, just a service notice to prevent Android from killing the app
+        CapacitorMusicControls.create({
+            track: playerStore.currentTrack.title,
+            artist: playerStore.currentTrack.artist || 'Amade',
+            album: playerStore.currentTrack.album || '',
+            cover: playerStore.currentTrack.rawCover || 'assets/generic-cover.png',
+            isPlaying: playerStore.isPlaying,
+            dismissable: true,
+            hasPrev: false,
+            hasNext: false,
+            hasClose: false,
+            notificationIcon: 'ic_launcher'
+        }).catch(() => { })
     }
 
     const togglePlay = () => {

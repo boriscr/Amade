@@ -44,6 +44,13 @@ export function useFileSystem() {
                 console.log('Total songs loaded:', accumulatedSongs.length)
             }
         })
+
+        window.addEventListener('nativeMusicScanStart', () => {
+            console.log('[FileSystem] Resetting song accumulation for new scan')
+            accumulatedSongs = []
+            library.isLoading = true
+        })
+
         window._nativeBatchListenerAdded = true
     }
 
@@ -56,10 +63,13 @@ export function useFileSystem() {
             library.setSongs(getMockSongs())
             return
         }
-        library.isLoading = true
+
+        // Reset local accumulation to prevent memory growth/duplication
+        window.dispatchEvent(new CustomEvent('nativeMusicScanStart'))
     }
 
     const deleteFile = async (song) => {
+        // Placeholder for future implementation
         return true
     }
 

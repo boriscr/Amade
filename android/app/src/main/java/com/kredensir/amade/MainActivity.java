@@ -44,6 +44,8 @@ public class MainActivity extends BridgeActivity {
     private Handler retryHandler = new Handler(Looper.getMainLooper());
     private static final AtomicBoolean isScanning = new AtomicBoolean(false);
     private final Map<Long, String> artCacheMap = new HashMap<>();
+    private long lastScanTime = 0;
+    private static final long SCAN_COOLDOWN_MS = 15 * 60 * 1000; // 15 minutes
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -163,6 +165,14 @@ public class MainActivity extends BridgeActivity {
 
     public void scanMusicNative() {
         if (isScanning.getAndSet(true)) return;
+        
+        long now = System.currentTimeMillis();
+        if (now - lastScanTime < SCAN_COOLDOWN_MS) {
+            Log.i(TAG, "Scan skipped: Cooldown active");
+            isScanning.set(false);
+            return;
+        }
+
         new Thread(() -> {
             try {
                 ContentResolver cr = getContentResolver();
@@ -199,6 +209,7 @@ public class MainActivity extends BridgeActivity {
                     } while (cursor.moveToNext());
                     if (batch.length() > 0) deliverBatch(batch, true);
                     cursor.close();
+                    lastScanTime = System.currentTimeMillis();
                 }
             } catch (Exception e) {
                 Log.e(TAG, "Scan Error", e);
