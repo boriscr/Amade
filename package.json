@@ -12,7 +12,7 @@
     "@capacitor/android": "^8.0.1",
     "@capacitor/app": "^8.0.0",
     "@capacitor/camera": "^8.0.0",
-    "@capacitor/cli": "^8.0.1",
+    "@capacitor/cli": "^8.2.0",
     "@capacitor/core": "^8.0.1",
     "@capacitor/device": "^8.0.0",
     "@capacitor/filesystem": "^8.0.0",
